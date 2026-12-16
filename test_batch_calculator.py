@@ -4,43 +4,43 @@ from batch_calculator import process_calculation
 
 def test_add_integers():
     status, result, error = process_calculation("add","4","6")
-    assert status =="Functional"
+    assert status =="OK"
     assert result ==pytest.approx(10)
     assert error==""
 
 def test_subtraction():
     status, result, error = process_calculation("subtract","10","7.5")
-    assert status =="Functional"
+    assert status =="OK"
     assert result ==pytest.approx(2.5)
     assert error ==""
 
 def test_multiply():
     status, result, error = process_calculation("multiply","6","7")
-    assert status =="Functional"
+    assert status =="OK"
     assert result ==42
     assert error ==""
 
 def test_divide():
     status, result, error = process_calculation("divide","6","4")
-    assert status =="Functional"
-    assert result ==pytest.approx(2.5)
+    assert status =="OK"
+    assert result ==pytest.approx(1.5)
     assert error ==""
 
 def test_negative_nums():
     status, result, error = process_calculation("multiply","-2","-6")
-    assert status =="Functional"
+    assert status =="OK"
     assert result ==12
     assert error ==""
 
 def test_decimals():
     status, result, error = process_calculation("add","0.5","0.6")
-    assert status =="Functional"
+    assert status =="OK"
     assert result ==pytest.approx(1.1)
     assert error ==""
 
 def test_blankspace():
     status, result, error = process_calculation(" subtract "," 11.5 "," 1 ")
-    assert status =="Functional"
+    assert status =="OK"
     assert result ==pytest.approx(10.5)
     
 
