@@ -26,13 +26,14 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: [R 1, successful calculations]
+-testing test_add_integers in test_batch_calculator.py
+- Expected result and actual failure: [Failure was expected and the result. The error was a NotImplementedError as the function is not completed in the supplied code.]
+- Before/fix commits: [d0253e7fa24dc8b8a336449eb1dd51dc1e080504 d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504]
+- Failing/passing local runs: [-m pytest -v, which was saved in evidence/local-before.txt]
+- Failing/passing CI runs: [https://github.com/khann50ak-sudo/calculator/actions/runs/49884297134,same commit hash, saved in evidence/ci-before.png and evidence/ci-before.txt with passing to be added]
+- CI diagnosis: [The push event to the coursework bransh started the run. It ran the tests on Github where the job wasnt able to be carried out as it failed due to the NotImplementedError, therefore the process_calculation needs to be completed.]
+- Cause and implementation fix: [To be added ]
 
 ## 3. Repeatable checks and local hook
 
