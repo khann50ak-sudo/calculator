@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+repo_root="$(git rev-parse --show-toplevel)"
+if ! "$repo_root/scripts/check.sh"; then
+    echo "pre-commit: check failed, commit blocked." >&2
+    exit 1
+fi
+exit 0
