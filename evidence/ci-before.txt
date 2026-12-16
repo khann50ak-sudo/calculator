@@ -1,0 +1,17 @@
+batch_calculator.py:21: NotImplementedError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_add_integers - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_subtraction - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_multiply - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_divide - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_negative_nums - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_decimals - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_blankspace - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_invalid_operation - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_invalid_number - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_divide_by_zero - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_invalid_operation_before_division_by_zero - NotImplementedError: Complete process_calculation for the coursework
+FAILED test_batch_calculator.py::test_invalid_number_before_division_by_zero - NotImplementedError: Complete process_calculation for the coursework
+========================= 12 failed, 6 passed in 0.09s =========================
+Error: Process completed with exit code 1.
+

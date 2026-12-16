@@ -1,6 +1,4 @@
 __pycache__/
-*.pyc
-.env
-keep-demo.log
-.venv/
 .pytest_cache/
+reults.csv
+mixed-reults.csv
