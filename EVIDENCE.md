@@ -48,11 +48,11 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Native normal/mixed runs: [python3 batch_runner.py data./normal.csv results.csv and python3 batch_runner.py data/mixed.csv mixed-results.csv, ran on the lab computer via virtual machine. Saved in evidence/mixed-results.csv, evidence/mixed-summary.txt and evidence/mixed-errors.txt]
+- Container build/run commands and image tag: [Image tag calculator:local, built from commit cd4bc2c7b942cbf53b669f452705c39d94d30646 with docker build -t calculator:local. This is run with: docker run --rm -v "$PWD/data:/data:ro" -v "$PWD/out:/out" calculator:local /data/mixed.csv /out/mixed-results.csv and is the same for normal csv as well. Saved im evidence/docker-normal-results.csv, evidence/docker-mixed-results.csv, evidence/docker-mixed-summary.txt and evidence/docker-mixed-errors.txt.]
+- Input/output transfer: [The runner reads the input CSV from /data. The results the runner writes appear in /out]
+- Mixed-run interpretation: [ The summary counts the OK and ERROR rows "Processed 8: 4 succeeded, 4 failed." Record 2 was decribed as a DIVISION_BY_ZERO error and was written to the CSV as an ERROR. However, the prevailing lines were still carried out  as the failure is returned as data allowing the runner to exit with a status of 0. ]
+- Python version and Docker environment: [I used the VM lab with python 3.10.12. The docker steps were ran in the Github Codespace as the lab accound did not have permission to do so.]
 
 ## 5. Container checks in CI during development
 
