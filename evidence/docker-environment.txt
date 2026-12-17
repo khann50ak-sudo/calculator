@@ -1,0 +1,5 @@
+Docker version 29.9.2-2, build a82e528901260c8df6073311379eac65f92db204
+Python 3.14.2
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+cd4bc2c7b942cbf53b669f452705c39d94d30646

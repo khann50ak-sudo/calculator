@@ -1,0 +1,13 @@
+.git
+.github
+__pycache__
+.pytest_cache
+.venv
+venv
+.env
+evidence
+out
+results.csv
+mixed-results.csv
+*.pdf
+*.png
