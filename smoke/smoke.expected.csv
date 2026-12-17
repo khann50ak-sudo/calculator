@@ -1,5 +1,5 @@
 row,status,result,error_code
-1,OK,43,
+1,OK,42,
 2,ERROR,,DIVISION_BY_ZERO
 3,OK,-6,
 4,ERROR,,UNKNOWN_OPERATION
