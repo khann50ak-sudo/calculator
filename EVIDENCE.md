@@ -19,7 +19,7 @@ submit the final CI run as a separate PDF or screenshot.
 - Starting commit: [fb3961ea5f8e632bbf6801f4c362fca18443c3d8]
 - Reused lab files, tests and examples: [/data, batch_calculator.py, batch_runner, calculator.py, the lab Github actions workflow example]
 - Feature branch and PR: [coursework - branch name,]
-- Self-review: [what you checked in the diff and the outcome]
+- Self-review: [I checked that the values in batch_calculator.py matched the brief and were in the correct order, as well as ensuring that the tests themselves were checking the correct conditions. Also, I made sure no cache files were produced.]
 
 ## 2. Test failure, diagnosis and fix
 
