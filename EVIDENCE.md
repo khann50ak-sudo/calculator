@@ -62,9 +62,9 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Deliberte failure:[I changed a value in smoke.expected.csv from 42 to 43. https://github.com/khann50ak-sudo/calculator/actions/runs/50155796642/job/154665225245, commit: cfd076a51fcb08702d184b40144c8089a170f634. The check step failed with "SMOKE FAIL" showing that it expected 42.0. I then restored the value and the CI passed again.]
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Checkout tested during development: [0e4b571f1b05bf9d04167d94c390b5dcfa60ae1b]
+- Documented setup and commands tried: [The repository has been cloned from Github into a folder which was switched from the main branch to coursework and followed the commands in README.md in order.]
+- Outcome and any limitations: [All the tests were passed, aside from the native and container which was later corrected. The smoke check also works printing "SMOKE OK." There were some silly mistakes done such as mismatched error texts in the first few steps which tripped me up for a while yet they were rectified. The main limitation was the docker file and finding the alternative which was the Github codebase meaning that it wasnt tested in the lab vm.]
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
