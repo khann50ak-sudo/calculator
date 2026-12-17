@@ -1,0 +1,4 @@
+Record 2: DIVISION_BY_ZERO
+Record 4: UNKNOWN_OPERATION
+Processed 5 records: 3 succeeded, 2 failed.
+SMOKE OK:  5 rows match

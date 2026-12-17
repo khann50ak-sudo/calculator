@@ -56,10 +56,10 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: [The commit is 25498f0d39500ffce585b58f356bc2df835c4d41, CI run in https://github.com/khann50ak-sudo/calculator/actions/runs/50146055899. It is saved in evidence/ci-smoke-pass.png and evidence/ci-smoke-pass.txt. ]
+- Test gate, image build and smoke-test outcomes: [ Scripts/check.sh passed with 18 tests, the image and the smoke check printed "SMOKE OK: 5 rows match."All three are green.]
+- Smoke fixture and expected-output check: [Smoke/smoke.csv: 5 calculations: 3 succeed, 1 divide by zero, 1 unknown operation and smoke/smoke.expected.csv: the expected rows. scripts/compare_csv.py compares every rows status, the result and error code  with the expected file ]
+- Failure handling: [The tests run first, then Github actions a failing step stops the job resulting in the image never being built.The smoke check  ignores the runner's exit status as it is always 0, therefore compare_csv.py exits as 1 if anything that fails the CI step happens.]
 
 ## 6. Reproduction notes
 
