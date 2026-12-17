@@ -33,15 +33,15 @@ missing feature is acceptable; retain the test in the final suite.
 - Failing/passing local runs: [-m pytest -v, which was saved in evidence/local-before.txt]
 - Failing/passing CI runs: [https://github.com/khann50ak-sudo/calculator/actions/runs/49884297134,same commit hash, saved in evidence/ci-before.png and evidence/ci-before.txt with passing to be added]
 - CI diagnosis: [The push event to the coursework bransh started the run. It ran the tests on Github where the job wasnt able to be carried out as it failed due to the NotImplementedError, therefore the process_calculation needs to be completed.]
-- Cause and implementation fix: [The cause was process_calculation had not been written. I implemented it in order to trim operations and check it is one of the four names, converts both operands to floats and checks for a zero divider last. The checks are in this order as that is hwo the values are passed in. ]
+- Cause and implementation fix: [The cause was proess_calculation had not been written. I implemented it in order to trim operations and check it is one of the four names, converts both operands to floats and checks for a zero divider last. The checks are in this order as that is hwo the values are passed in. ]
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: [scripts/check.sh in tandem with ./scripts/check.sh from the repository root. It runs python3 -m pytest -v and returns if its a pass or not.The pre hook calls it and the run the tests step in the .github also call the same script]
+- Prerequisites and hook installation: [It needs python 3 , pytest and hooks/pre-commit]
+- Blocked commit attempt: [ca82b3034b88026b1fe792ffebe9a371c8317588C. A deliberate fsiling test called test_deliberate_failure was added to test_batch_calculator.py and was staged. When the hook was ran, 1 failed whereas 18 passed printing commit blocked and successfully exiting as 1. The working tree state is test_batch_calculator.py staged with a failing test as git status --short shows M.]
+- Permitted commit after the fix: [I removed the test so all 18 tests could pass  and so git commit could run the hook with the new hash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.]
+- Hook limitations and independent CI checks: [The limit is that the pre-commit has to be installed locally as git does not copy hooks on clone. Hence, the CI runs the check independently meaning local an CI results stay consistant as they use the same scripts]
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
