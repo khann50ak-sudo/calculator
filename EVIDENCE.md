@@ -17,7 +17,7 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: [fb3961ea5f8e632bbf6801f4c362fca18443c3d8]
-- Reused lab files, tests and examples: [/data, batch_calculator.py, batch_runner, calculator.py]
+- Reused lab files, tests and examples: [/data, batch_calculator.py, batch_runner, calculator.py, the lab Github actions workflow example]
 - Feature branch and PR: [coursework - branch name,]
 - Self-review: [what you checked in the diff and the outcome]
 
@@ -26,10 +26,9 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R 1, successful calculations]
--testing test_add_integers in test_batch_calculator.py
+- Requirement and retained test: [R 1, successful calculations, testing test_add_integers in test_batch_calculator.py]
 - Expected result and actual failure: [Failure was expected and the result. The error was a NotImplementedError as the function is not completed in the supplied code.Also when later testing the code I found that I must change all assert=Funtional lines to OK instead aswell as invalid operation to UNKNOWN_OPERATION.Furthermore, trying to run it again revealed my test_divide maths was wrong and was supposed to be 1.5 instead of 2.5]
-- Before/fix commits: [d0253e7fa24dc8b8a336449eb1dd51dc1e080504 d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504d0253e7fa24dc8b8a336449eb1dd51dc1e080504, After https://github.com/khann50ak-sudo/calculator/actions/runs/49919217471/job/153853037150, fa3ac908829dbbbecccbd9ce48e4bec01b2d5f9f]
+- Before/fix commits: [Before d0253e7fa24dc8b8a336449eb1dd51dc1e080504, After https://github.com/khann50ak-sudo/calculator/actions/runs/49919217471/job/153853037150, fa3ac908829dbbbecccbd9ce48e4bec01b2d5f9f]
 - Failing/passing local runs: [-m pytest -v, which was saved in evidence/local-before.txt]
 - Failing/passing CI runs: [https://github.com/khann50ak-sudo/calculator/actions/runs/49884297134,same commit hash, saved in evidence/ci-before.png and evidence/ci-before.txt with passing to be added]
 - CI diagnosis: [The push event to the coursework bransh started the run. It ran the tests on Github where the job wasnt able to be carried out as it failed due to the NotImplementedError, therefore the process_calculation needs to be completed.]
@@ -40,7 +39,7 @@ missing feature is acceptable; retain the test in the final suite.
 - Common check script: [scripts/check.sh in tandem with ./scripts/check.sh from the repository root. It runs python3 -m pytest -v and returns if its a pass or not.The pre hook calls it and the run the tests step in the .github also call the same script]
 - Prerequisites and hook installation: [It needs python 3 , pytest and hooks/pre-commit]
 - Blocked commit attempt: [ca82b3034b88026b1fe792ffebe9a371c8317588C. A deliberate fsiling test called test_deliberate_failure was added to test_batch_calculator.py and was staged. When the hook was ran, 1 failed whereas 18 passed printing commit blocked and successfully exiting as 1. The working tree state is test_batch_calculator.py staged with a failing test as git status --short shows M.]
-- Permitted commit after the fix: [I removed the test so all 18 tests could pass  and so git commit could run the hook with the new hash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.]
+- Permitted commit after the fix: [I removed the test so all 18 tests could pass  and so git commit could run the hook with the new hash.]
 - Hook limitations and independent CI checks: [The limit is that the pre-commit has to be installed locally as git does not copy hooks on clone. Hence, the CI runs the check independently meaning local an CI results stay consistant as they use the same scripts]
 
 The hook may use the same failure case as section 2 or another case. A blocked
@@ -60,7 +59,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
 - Test gate, image build and smoke-test outcomes: [ Scripts/check.sh passed with 18 tests, the image and the smoke check printed "SMOKE OK: 5 rows match."All three are green.]
 - Smoke fixture and expected-output check: [Smoke/smoke.csv: 5 calculations: 3 succeed, 1 divide by zero, 1 unknown operation and smoke/smoke.expected.csv: the expected rows. scripts/compare_csv.py compares every rows status, the result and error code  with the expected file ]
 - Failure handling: [The tests run first, then Github actions a failing step stops the job resulting in the image never being built.The smoke check  ignores the runner's exit status as it is always 0, therefore compare_csv.py exits as 1 if anything that fails the CI step happens.]
-
+- Deliberte failure:[I changed a value in smoke.expected.csv from 42 to 43. https://github.com/khann50ak-sudo/calculator/actions/runs/50155796642/job/154665225245, commit: cfd076a51fcb08702d184b40144c8089a170f634. The check step failed with "SMOKE FAIL" showing that it expected 42.0. I then restored the value and the CI passed again.]
 ## 6. Reproduction notes
 
 - Checkout tested during development: [commit]
